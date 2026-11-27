@@ -9,7 +9,7 @@ This file documents the complete site build for any AI model or developer contin
 A static website for **Filer Rural Fire District, Station 26**, located in Filer, Idaho. Built to replace their previous Streamline-hosted site to eliminate ongoing hosting fees.
 
 **Built by:** BeepFix.com  
-**Primary contact:** Phil Roberts, Fire Chief — (208) 613-2988 — chief@filerruralfire.com  
+**Primary contact:** Phil Roberts, Fire Chief — (208) 613-2988 — chief@filerfd.org  
 **District phone:** (208) 326-4111  
 **Address:** 100 US-30, Filer, ID 83328 (also: PO Box 227, Filer, ID 83328)  
 **Station number:** Station 26 (NOT Station 20 — common mistake)
@@ -28,7 +28,8 @@ A static website for **Filer Rural Fire District, Station 26**, located in Filer
 **Dev access (Andrew Cameron / BeepFix):** `revcam` added as collaborator on `filerruralfiredistrict/frfdwebsite`  
 **Note:** A BeepFix GitHub account may replace `revcam` as the official developer account in future — add as collaborator + update `admin/config.yml` authorize list when ready.  
 **Staging URL:** https://frfdwebsite.pages.dev (live and working)  
-**Primary domain:** filerfd.org (DNS transferred to Cloudflare — pending propagation)  
+**Primary domain:** filerfd.org (live; registrar Namecheap, DNS on Cloudflare; district email on Microsoft 365)  
+**Old email domain:** filerruralfire.com (registrar Squarespace, DNS moved to Cloudflare 2026-11-27; still on Google Workspace email pending migration — see Email Migration below)  
 **Secondary domain:** filerfireandrescue.org (pending transfer to Namecheap — connect to Cloudflare Pages once available)
 
 ---
@@ -252,12 +253,10 @@ All styles are in `css/style.css`. Key patterns:
 
 ---
 
-## Pending Items (as of July 31, 2026)
+## Pending Items (updated November 27, 2026)
 
 ### Waiting on domain:
-- [ ] **filerfd.org DNS propagation** — nameservers pointed to Cloudflare, waiting on propagation (usually a few hours)
-- [ ] **Update base_url in admin/config.yml** — change from `https://frfdwebsite.pages.dev` to `https://filerfd.org` once live
-- [ ] **Update GitHub OAuth App callback URL** — change to `https://filerfd.org/api/callback` under `filerruralfiredistrict` GitHub account
+- [x] **filerfd.org** — live on Cloudflare; `base_url` in admin/config.yml is `https://filerfd.org`; CMS login works there
 - [ ] **filerfireandrescue.org** — pending transfer to Namecheap; connect to Cloudflare Pages as an alias domain once available
 
 ### ✅ Completed July 31, 2026:
@@ -272,13 +271,11 @@ All styles are in `css/style.css`. Key patterns:
 
 ### Pending / future:
 - [ ] **Facebook Page Plugin embed** — requires Facebook Developer App with filerfd.org as allowed domain; currently replaced with a CTA button linking to their page
-- [ ] **Google Drive folders** — may need to transfer ownership to district Google account; URLs are CMS-managed (update via /admin → Site Settings → Meeting Year Folders, no code change needed)
+- [ ] **District Notices section** — parked on git branch `district-notices` (ISRB Public Protection Class 3 letter + 2022 FSRS summary, from old site's /notices page). Explanatory wording was written by us, not the district — confirm with chief before merging.
 - [ ] **BeepFix GitHub account** — when created, add as collaborator on `filerruralfiredistrict/frfdwebsite` and add to `authorize:` list in admin/config.yml
 
 ### Waiting on district:
-- [ ] **Assistant Chief name** — data/staff.json has empty name field, update via /admin when confirmed
-- [ ] **Upload documents to Google Drive** — download-docs.sh saves files to ~/FRFD-Documents, needs uploading to the shared Drive folders
-- [ ] **Budget document** — district advised budget posted after September FY approval; link at governance.html financial section already points to Drive folder
+- [ ] **Missing 2026 agendas** — Jan, Aug, Sep, Nov not posted anywhere; clerk is looking for them
 
 ### Nice to have:
 - [ ] **Google Maps embed** — contact page uses basic query URL, could use proper Embed API
@@ -290,6 +287,8 @@ All styles are in `css/style.css`. Key patterns:
 - Meeting minutes are NOT required to be published — available on request only
 - Budget is NOT required to be published — will post after September approval
 - Board meetings: second Monday of each month, 7:00 PM, Commissioner's Room
+- Both Captains intentionally share (208) 613-2986
+- Only 2025+ meeting years are linked on the site; 2023–2024 remain in OneDrive for reference (intentional)
 
 ---
 
@@ -304,22 +303,31 @@ All of the following update automatically when changed in the CMS — no code ed
 | Board members | Site Settings → Board Members | `data/board-members.json` |
 | Staff directory | Site Settings → Staff Directory | `data/staff.json` |
 | Meeting year folders | Site Settings → Meeting Year Folders | `data/meeting-years.json` |
+| Budget documents link | Site Settings → Site Settings | `data/site-settings.json` |
 
-**To add 2027 meeting agendas:** Create Drive folder → /admin → Site Settings → Meeting Year Folders → Add entry → Save.
+The budget link is read from `data/site-settings.json` at runtime by both governance.html and transparency.html. Keep their hardcoded fallback `href` in sync if the folder changes.
+
+**To add a new meeting year:** Create the folder in OneDrive → share it as "Anyone with the link, Can view, no expiration" → /admin → Site Settings → Meeting Year Folders → Add entry → Save.
 
 ---
 
-## Google Drive Document Folders
+## Document Storage (OneDrive)
 
-| Folder | Link |
-|---|---|
-| 2026 Meeting Agendas | https://drive.google.com/drive/folders/122EHIm6ErghRZm-Q9z9HRWwcEXza7yLV |
-| 2025 Meeting Agendas | https://drive.google.com/drive/folders/1RTyJirc-twlPL05TYE9zjd-Eux0PhqnO |
-| 2024 Meeting Agendas | https://drive.google.com/drive/folders/1OAlqxRkSJSubfT8Egf9uWGKg1nf6s_K2 |
-| 2023 Meeting Agendas | https://drive.google.com/drive/folders/1aaZFcTeBdyktoZs4rFr3CvEJfCnC4Pq0 |
-| Financial Documents | https://drive.google.com/drive/folders/1c5FJw5QqRctPX-mh5wNPNDAONZbSQmrH |
+Public documents (agendas, minutes, budget) live in the Fire Chief's OneDrive (`chief@filerfd.org`, Microsoft 365 tenant `filerruralfire`) under **"filerfd.org Shared Folder"**, shared with **"Anyone with the link" view-only** links. Current links are in `data/meeting-years.json` and `data/site-settings.json` — edit via /admin, not here.
 
-Download script for old Streamline docs: `~/frfdwebsite/download-docs.sh` → saves to `~/FRFD-Documents/`
+- Microsoft 365 org sharing must allow "Anyone" links (SharePoint admin center → Policies → Sharing). If links start asking visitors to sign in, check that setting and the link type.
+- Testing: `curl` always lands on a Microsoft sign-in page even for public links. Test in a signed-out/private browser instead.
+- Moved from Google Drive (separate Gmail account created for the site) in November 2026. Use neutral wording ("posted online") on pages, not a storage brand.
+
+---
+
+## Email Migration (in progress — not a website task, recorded for context)
+
+Goal: retire Google Workspace; chief's mail moves to Microsoft 365 mailbox `chief@filerfd.org`, with `chief@filerruralfire.com` kept as an **alias**.
+
+Done (2026-11-27): filerruralfire.com DNS moved Squarespace → Cloudflare (all Google mail records copied incl. `google._domainkey`); domain verified in M365; alias added and tested internally.
+
+Remaining: add DKIM selector1/2 CNAMEs (DNS only) + DMARC; switch MX/SPF/autodiscover to Microsoft; test from outside; enable DKIM; PST export/import of old Gmail (classic Outlook); server-side auto-reply rule for the old address; keep Google ~2 weeks then cancel (Takeout backup first). filerfd.org also needs DKIM + DMARC. Recommend keeping filerruralfire.com registered indefinitely (expires 2027-06-16) rather than letting it lapse.
 
 ---
 
@@ -335,8 +343,12 @@ Download script for old Streamline docs: `~/frfdwebsite/download-docs.sh` → sa
 
 | Name | Role | Phone | Email |
 |---|---|---|---|
-| Phil Roberts | Fire Chief | (208) 613-2988 | chief@filerruralfire.com |
-| TBD | Assistant Chief | — | asstchief@filerfireandrescue.org |
+| Phil Roberts | Fire Chief | (208) 613-2988 | chief@filerfd.org |
+| Trent Cline | Captain | (208) 613-2986 | trent@filerfd.org |
+| Santiago Alvarado | Captain | (208) 613-2986 | santiago@filerfd.org |
+| Lori Schouten | Clerk | (208) 326-4111 | clerk@filerfd.org |
+
+Source of truth is `data/staff.json` (edited via /admin); this table is just a snapshot.
 
 ---
 
