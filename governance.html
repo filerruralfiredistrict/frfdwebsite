@@ -131,10 +131,10 @@
     fetch('/data/meeting-years.json')
       .then(r => r.json())
       .then(data => {
-        const years = data.items || data;
+        const years = [...(data.items || data)].sort((a, b) => String(b.year).localeCompare(String(a.year), undefined, { numeric: true }));
         const list = document.getElementById('meeting-years-list');
         list.innerHTML = years.map(y => `
-          <li><a href="${y.url}" target="_blank" rel="noopener">&#128193; ${y.year} Meeting Agendas</a></li>
+          <li><a href="${y.url}" target="_blank" rel="noopener"><span aria-hidden="true">&#128193;</span> ${y.year} Meeting Agendas</a></li>
         `).join('');
       })
       .catch(() => {
