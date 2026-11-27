@@ -4,24 +4,26 @@
       "name": "Phil Roberts",
       "role": "Fire Chief",
       "phone": "(208) 613-2988",
-      "email": "chief@filerruralfire.com",
+      "email": "chief@filerfd.org",
       "photo": ""
     },
     {
       "name": "Trent Cline",
       "role": "Captain",
-      "phone": "(208) 613-2986"
+      "phone": "(208) 613-2986",
+      "email": "trent@filerfd.org"
     },
     {
       "name": "Santiago Alvarado",
       "role": "Captain",
-      "phone": "(208) 613-2986"
+      "phone": "(208) 613-2986",
+      "email": "santiago@filerfd.org"
     },
     {
       "name": "Lori Schouten",
       "role": "Clerk",
       "phone": "(208) 326-4111",
-      "email": "filerruralfiredistrict@gmail.com"
+      "email": "clerk@filerfd.org"
     }
   ]
 }
