@@ -649,3 +649,20 @@ footer ul a:hover { color: var(--white); text-decoration: none; }
   .hero img.hero-logo { height: 100px; }
   .quick-bar-inner { gap: 1rem; }
 }
+
+/* ── Skip Link ──────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: var(--navy);
+  color: var(--white);
+  padding: .75rem 1.25rem;
+  font-weight: 600;
+  border: 2px solid var(--white);
+  border-radius: 4px;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+#main-content:focus { outline: none; }

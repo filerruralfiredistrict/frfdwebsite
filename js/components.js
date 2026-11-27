@@ -102,6 +102,17 @@ const FOOTER_HTML = `
 document.addEventListener('DOMContentLoaded', () => {
   const headerPlaceholder = document.getElementById('site-header');
   const footerPlaceholder = document.getElementById('site-footer');
-  if (headerPlaceholder) headerPlaceholder.outerHTML = HEADER_HTML;
+  if (headerPlaceholder) {
+    let mainStart = headerPlaceholder.nextElementSibling;
+    // The alert banner is hidden unless active, so it can't receive focus.
+    while (mainStart && mainStart.classList.contains('alert-banner')) mainStart = mainStart.nextElementSibling;
+    if (mainStart) {
+      mainStart.id = mainStart.id || 'main-content';
+      mainStart.setAttribute('tabindex', '-1');
+      headerPlaceholder.insertAdjacentHTML('beforebegin',
+        `<a class="skip-link" href="#${mainStart.id}">Skip to main content</a>`);
+    }
+    headerPlaceholder.outerHTML = HEADER_HTML;
+  }
   if (footerPlaceholder) footerPlaceholder.outerHTML = FOOTER_HTML;
 });
