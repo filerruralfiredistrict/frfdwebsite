@@ -115,4 +115,32 @@ document.addEventListener('DOMContentLoaded', () => {
     headerPlaceholder.outerHTML = HEADER_HTML;
   }
   if (footerPlaceholder) footerPlaceholder.outerHTML = FOOTER_HTML;
+  loadAlert();
 });
+
+async function loadAlert() {
+  let banner = document.getElementById('alert-banner');
+  if (!banner) {
+    const header = document.querySelector('header');
+    if (!header) return;
+    banner = document.createElement('div');
+    banner.className = 'alert-banner';
+    banner.id = 'alert-banner';
+    header.insertAdjacentElement('afterend', banner);
+  }
+  try {
+    const alert = await fetch('/data/alert.json').then(r => r.json());
+    if (!alert.active || !alert.message) return;
+    banner.textContent = alert.message;
+    if (alert.link) {
+      const a = document.createElement('a');
+      a.href = alert.link;
+      a.textContent = alert.link_text || 'Learn more';
+      banner.append(' ', a);
+    }
+    banner.setAttribute('role', 'status');
+    banner.style.display = 'block';
+  } catch {
+    // No alert file or bad JSON: leave the banner hidden.
+  }
+}

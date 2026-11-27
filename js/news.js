@@ -111,24 +111,4 @@ async function loadNews(options = {}) {
   }
 }
 
-// ── Alert banner ────────────────────────────────────────────
-async function loadAlert() {
-  const banner = document.getElementById('alert-banner');
-  if (!banner) return;
-  try {
-    const res = await fetch('/data/alert.json');
-    const alert = await res.json();
-    if (alert.active && alert.message) {
-      banner.innerHTML = alert.message +
-        (alert.link ? ` <a href="${alert.link}">${alert.link_text || 'Learn more'}</a>` : '');
-      banner.style.display = 'block';
-    }
-  } catch {
-    // No alert file or error — silently skip
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadNews();
-  loadAlert();
-});
+document.addEventListener('DOMContentLoaded', loadNews);
