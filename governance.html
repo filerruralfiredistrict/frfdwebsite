@@ -40,7 +40,7 @@
         <p>Board meetings are held on the <strong>second Monday of each month at 7:00 PM</strong> in the Commissioner's Room at Station 26, 100 US-30, Filer, ID 83328. <em>Dates and times subject to change — call (208) 326-4111 to confirm.</em></p>
 
         <h3 style="margin-top:2rem;">Meeting Agendas</h3>
-        <p>Agendas are posted to Google Drive at least 2 days before each meeting. Click a year to view and download agendas — no Google account required.</p>
+        <p>Agendas are posted online at least 2 days before each meeting. Click a year to view and download agendas — no account or sign-in required.</p>
         <ul class="doc-year-links" id="meeting-years-list">
           <li style="color:#94a3b8;font-size:.9rem;">Loading…</li>
         </ul>
@@ -68,11 +68,16 @@
       <div class="prose">
         <p>Filer Rural Fire District is committed to transparent operations and fiscal accountability. The following documents are available for public review.</p>
         <h3>Financial Reports</h3>
-        <p>The district budget is approved annually in September. Budget documents are posted to Google Drive following approval.</p>
+        <p>The district budget is approved annually in September. Budget documents are posted online following approval.</p>
         <ul>
-          <li><a href="https://drive.google.com/drive/folders/1c5FJw5QqRctPX-mh5wNPNDAONZbSQmrH?usp=sharing" target="_blank" rel="noopener">&#128193; Budget &amp; Financial Documents (Google Drive)</a></li>
+          <li><a id="budget-docs-link" href="https://filerruralfire-my.sharepoint.com/:f:/g/personal/chief_filerfd_org/IgD9aRr_00H0T4xwmWBbRGAkAYzHsHM9e7DpTOfAzYxHEn4?e=oWVK98" target="_blank" rel="noopener"><span aria-hidden="true">&#128193;</span> Budget &amp; Financial Documents</a></li>
           <li><a href="/transparency.html">District Transparency Report</a></li>
         </ul>
+        <script>
+          fetch('/data/site-settings.json').then(r => r.json()).then(s => {
+            if (s.budget_url) document.getElementById('budget-docs-link').href = s.budget_url;
+          }).catch(() => {});
+        </script>
         <h3>Policies</h3>
         <ul>
           <li><a href="/privacy.html">Privacy Policy</a></li>
