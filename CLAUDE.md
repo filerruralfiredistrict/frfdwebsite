@@ -325,9 +325,9 @@ Public documents (agendas, minutes, budget) live in the Fire Chief's OneDrive (`
 
 Goal: retire Google Workspace; chief's mail moves to Microsoft 365 mailbox `chief@filerfd.org`, with `chief@filerruralfire.com` kept as an **alias**.
 
-Done (2026-11-27): filerruralfire.com DNS moved Squarespace → Cloudflare (all Google mail records copied incl. `google._domainkey`); domain verified in M365; alias added and tested internally.
+Done (2026-11-27): filerruralfire.com DNS moved Squarespace → Cloudflare (all Google mail records copied incl. `google._domainkey`); domain verified in M365; alias added and tested internally; old Gmail copied into a "Google Archive" folder under the new Inbox.
 
-Remaining: add DKIM selector1/2 CNAMEs (DNS only) + DMARC; switch MX/SPF/autodiscover to Microsoft; test from outside; enable DKIM; PST export/import of old Gmail (classic Outlook); server-side auto-reply rule for the old address; keep Google ~2 weeks then cancel (Takeout backup first). filerfd.org also needs (checked 2026-11-28): SPF cleanup (drop Namecheap `spf.efwd.registrar-servers.com` include → `v=spf1 include:spf.protection.outlook.com ~all`), DKIM selector1/2 CNAMEs from Defender portal (DNS only) then enable signing, DMARC `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:chief@filerfd.org`. Waiting on M365 admin login (clerk has it). Recommend keeping filerruralfire.com registered indefinitely (expires 2027-06-16) rather than letting it lapse.
+Remaining: add DKIM selector1/2 CNAMEs (DNS only) + DMARC; switch MX/SPF/autodiscover to Microsoft; test from outside; enable DKIM; server-side auto-reply rule for the old address; keep Google ~2 weeks then cancel (Takeout backup first). filerfd.org also needs (checked 2026-11-28): SPF cleanup (drop Namecheap `spf.efwd.registrar-servers.com` include → `v=spf1 include:spf.protection.outlook.com ~all`), DKIM selector1/2 CNAMEs from Defender portal (DNS only) then enable signing, DMARC `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:chief@filerfd.org`. Waiting on M365 admin login (clerk has it). Recommend keeping filerruralfire.com registered indefinitely (expires 2027-06-16) rather than letting it lapse.
 
 ---
 
